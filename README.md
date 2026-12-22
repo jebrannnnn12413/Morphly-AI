@@ -4,9 +4,17 @@
 
 **Your files. Any format. Just ask.**
 
+[**Launch the live demo**](https://jebrannnnn12413.github.io/Morphly-AI/) · [PDF Studio](https://jebrannnnn12413.github.io/Morphly-AI/#pdfstudio) · [Image Studio](https://jebrannnnn12413.github.io/Morphly-AI/#imagestudio) · [Run the full app](DEPLOYMENT.md)
+
+[![Project checks](https://github.com/jebrannnnn12413/Morphly-AI/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/jebrannnnn12413/Morphly-AI/actions/workflows/test.yml)
+
 A file workspace for converting documents, searching source material and turning lectures into editable study aids. Run it locally without creating an account. A configured Gemini or Ollama provider adds generated answers and structured tool selection.
 
-![Morphly upload page](docs/landing.png)
+**Try it in 30 seconds.** Open the demo, click **Try sample** and select the citation beside **2,140 kWh**. Morphly takes you to the meter reading on page two of the sample report.
+
+[![Morphly dashboard with a file drop area, tool categories and shortcuts](docs/landing.png)](https://jebrannnnn12413.github.io/Morphly-AI/)
+
+The [browser demo](demo/) processes files in the current tab. It uses keyword search and source excerpts. Download anything you want to keep before you reload. The [full application](DEPLOYMENT.md) adds Python processing, accounts, OCR, retrieval and optional Gemini or Ollama generation.
 
 ## Try the new dashboard
 

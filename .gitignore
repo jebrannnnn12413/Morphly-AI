@@ -12,3 +12,4 @@ out/
 *.tsbuildinfo
 .DS_Store
 frontend/public/pdf.worker.min.mjs
+/demo/.build/
