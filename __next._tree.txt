@@ -1,0 +1,4 @@
+:HL["/Morphly-AI/_next/static/css/b4a58ba668c15971.css","style"]
+:HL["/Morphly-AI/_next/static/css/56c99a8631cf29b4.css","style"]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"j6ZmOBvhEQku6E0cPUL7L","t":{"t":{"s":"","h":80,"c":"$Q1"}}}
