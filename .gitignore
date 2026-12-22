@@ -1,0 +1,14 @@
+.env
+.venv/
+__pycache__/
+*.db*
+*.pyc
+.pytest_cache/
+.ruff_cache/
+data/
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+.DS_Store
+frontend/public/pdf.worker.min.mjs

@@ -1,0 +1,62 @@
+x-app: &app
+  build: .
+  env_file: .env
+  init: true
+  restart: unless-stopped
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  mem_limit: 2g
+  cpus: 2
+  pids_limit: 200
+  volumes: ["files:/app/data"]
+  environment:
+    DATABASE_URL: postgresql+psycopg://morphly@db:5432/morphly
+    PGPASSWORD: ${POSTGRES_PASSWORD:?Run python scripts/configure.py}
+    REDIS_URL: redis://redis:6379/0
+    STORAGE_PATH: /app/data
+    SECRET_KEY: ${SECRET_KEY:?Run python scripts/configure.py}
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: morphly
+      POSTGRES_DB: morphly
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run python scripts/configure.py}
+    volumes: ["postgres:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U morphly -d morphly"]
+      interval: 4s
+      timeout: 4s
+      retries: 25
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes: ["queue:/data"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 4s
+      timeout: 4s
+      retries: 25
+  api:
+    <<: *app
+    depends_on:
+      db: {condition: service_healthy}
+      redis: {condition: service_healthy}
+    ports: ["127.0.0.1:8000:8000"]
+    command: ["sh", "-c", "python -m alembic upgrade head && exec python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --no-access-log"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8000/api/health', timeout=4)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+  worker:
+    <<: *app
+    depends_on:
+      api: {condition: service_healthy}
+    command: ["rq", "worker", "--url", "redis://redis:6379/0", "morphly"]
+volumes:
+  files: {}
+  postgres: {}
+  queue: {}

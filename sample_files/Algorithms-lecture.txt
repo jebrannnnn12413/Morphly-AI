@@ -1,0 +1,28 @@
+Data structures and algorithm design
+
+Arrays store a sequence of values in consecutive memory locations.
+Indexing gives direct access to an array element when its position is known.
+Insertion near the start of an array can require shifting many elements.
+Linked lists use nodes that contain a value and a reference to another node.
+Traversal follows successive references until the end of a list.
+A doubly linked list stores references in both directions.
+Stacks remove the most recently added item first.
+Queues normally remove the oldest waiting item first.
+A circular buffer can reuse the space released by earlier removals.
+Binary search repeatedly halves a sorted search interval.
+Linear search checks elements one at a time until it finds a match or reaches the end.
+Recursion reduces a problem to smaller instances of the same problem.
+A base case lets a recursive function finish without another call.
+Merge sort divides a sequence into smaller parts and combines the sorted parts.
+A heap can efficiently support a priority queue.
+Hash tables associate keys with values through a computed bucket position.
+A collision occurs when different keys map to the same bucket.
+Breadth-first search explores vertices in order of increasing edge distance from a starting vertex.
+Depth-first search follows one path before returning to explore alternatives.
+An adjacency list stores the neighbours of each vertex.
+An adjacency matrix records possible connections in a square table.
+Dynamic programming reuses solutions to overlapping subproblems.
+Memoization stores results so later calls can reuse them.
+A greedy algorithm chooses a locally attractive option at each step.
+Asymptotic analysis describes how resource use changes as the input grows.
+Space complexity accounts for the memory needed by an algorithm.

@@ -1,0 +1,315 @@
+.studioTitle {
+  margin-bottom: 28px;
+  align-items: start;
+}
+.studioTitle p {
+  margin-top: 12px;
+  font-size: 16px;
+}
+.studioTitle button {
+  margin-top: 8px;
+}
+.studioEmpty {
+  padding: 64px 16px;
+  text-align: center;
+}
+.studioEmpty .row,
+.studioBar,
+.studioNote,
+.studioBar > .row,
+.weight,
+.sizes {
+  flex-wrap: wrap;
+}
+.studioEmpty .row {
+  justify-content: center;
+}
+.studioPane {
+  background: var(--surface);
+  border-radius: 16px;
+}
+.studioBar,
+.studioNote {
+  padding: 20px 0;
+}
+.studioBar {
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+}
+.studioBar .row:first-child {
+  gap: 5px;
+}
+.studioBar strong {
+  margin-right: 14px;
+}
+.studioTip,
+.editOptions p {
+  font-size: 14px;
+  line-height: 1.5;
+}
+.studioTip {
+  padding: 14px 0;
+  background: var(--bg);
+}
+.studioNote {
+  font-size: 14px;
+  color: var(--sub);
+}
+.studioNote span,
+.sheetCard b,
+.sizes,
+.weight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pagesGrid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(min(196px, 100%), 1fr));
+  background: var(--bg);
+}
+.sheetCard {
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: var(--lineShadow);
+  cursor: grab;
+  min-width: 0;
+}
+.sheetCard.over {
+  border-color: var(--ink);
+  background: var(--wash);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.sheetCard b small {
+  margin-left: auto;
+}
+.sheetThumb {
+  background: var(--paper);
+  aspect-ratio: 1;
+  border-radius: 7px;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  overflow: hidden;
+  margin: 9px 0;
+}
+.sheetThumb img {
+  max-width: 100%;
+  max-height: 100%;
+  filter: drop-shadow(0 1px 3px #0002);
+  transition: transform 0.25s;
+  object-fit: contain;
+  min-width: 0;
+  min-height: 0;
+  pointer-events: none;
+}
+.sheetCard .row {
+  gap: 0;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+.sheetCard .row .icon {
+  width: 31px;
+  height: 32px;
+}
+.sheetCard .row button:last-child {
+  color: var(--warn);
+}
+.sheetCard .row svg {
+  width: 17px;
+}
+.imageEdit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 272px;
+  gap: 24px;
+  background: var(--bg);
+}
+.editOptions {
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  align-self: start;
+  gap: 14px;
+}
+.editOptions input[type="range"] {
+  padding: 0;
+  border: 0;
+  accent-color: var(--ink);
+}
+.editOptions label {
+  font-size: 14px;
+  color: var(--ink);
+}
+.comparator {
+  width: 100%;
+  position: relative;
+  isolation: isolate;
+  background: repeating-conic-gradient(var(--paper) 0 25%, var(--line) 25% 50%)
+    0 / 24px 24px;
+  height: clamp(270px, 35vw, 550px);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.comparator img,
+.comparator input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+}
+.comparator img:first-child {
+  clip-path: inset(0 calc(100% - var(--split)) 0 0);
+}
+.afterPhoto {
+  clip-path: inset(0 0 0 var(--split));
+}
+.comparator b {
+  position: absolute;
+  left: 13px;
+  top: 13px;
+  font-size: 13px;
+  padding: 4px 10px;
+  background: #181816d1;
+  color: white;
+  font-weight: 580;
+  border-radius: 6px;
+}
+.comparator b + b {
+  left: auto;
+  right: 13px;
+}
+.comparator input {
+  cursor: ew-resize;
+  opacity: 0;
+  margin: 0;
+  padding: 0;
+  pointer-events: auto;
+  touch-action: pan-y;
+}
+.comparator:focus-within {
+  outline: 3px solid var(--gold);
+}
+.splitLine {
+  position: absolute;
+  left: var(--split);
+  height: 100%;
+  top: 0;
+  width: 2px;
+  background: white;
+  box-shadow: 0 1px 5px #0004;
+}
+.splitLine i {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  height: 36px;
+  width: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #191914;
+  background: #ffdb6d;
+  border: 1px solid;
+  border-radius: 50%;
+}
+.weight {
+  padding: 18px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 12px;
+  gap: 20px;
+  font-size: 14px;
+}
+.weight strong {
+  display: block;
+  font-size: 21px;
+  letter-spacing: -0.05em;
+}
+.weight b {
+  margin-left: auto;
+  color: var(--mintink);
+  font-weight: 650;
+}
+.weight .bigger {
+  color: var(--warn);
+}
+@media (max-width: 1070px) {
+  .imageEdit {
+    grid-template-columns: minmax(0, 1fr) 240px;
+    gap: 16px;
+  }
+  .editOptions {
+    padding: 15px;
+  }
+}
+@media (max-width: 760px) {
+  .imageEdit {
+    grid-template-columns: 1fr;
+  }
+  .studioTitle {
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  .weight {
+    gap: 12px;
+    padding: 13px;
+  }
+  .weight strong {
+    font-size: 18px;
+  }
+  .studioEmpty {
+    padding: 32px 9px;
+  }
+  .studioEmpty button,
+  .studioBar .row button:not(.icon) {
+    font-size: 13px;
+    padding: 0 11px;
+  }
+  .studioEmpty .row,
+  .studioBar .row {
+    gap: 7px;
+  }
+  .studioTitle p {
+    font-size: 15px;
+  }
+  .studioTip,
+  .studioNote {
+    font-size: 13px;
+  }
+  .pagesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .sheetCard {
+    padding: 8px;
+  }
+  .sheetCard .row {
+    flex-wrap: wrap;
+  }
+  .sheetCard .row .icon {
+    width: 20%;
+    padding: 3px;
+  }
+  .sheetCard .row .icon svg {
+    width: 16px;
+  }
+  .studioBar {
+    padding: 12px 0;
+  }
+}
+@media (max-width: 359px) {
+  .pagesGrid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,11 @@
+.env
+.venv
+.git
+data
+**/.next
+**/out
+**/node_modules
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+docs
